@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Introduction to Web Technologies lab plan and practical demonstrations by Mannat, Section 1B, CSE AIFT.">
+  <meta name="keywords" content="IWT, HTML, CSS, Bootstrap, JavaScript, web technologies lab">
+  <meta name="author" content="Mannat">
+  <title>IWT Lab Plan | Mannat</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23566b63'/%3E%3Ctext x='50' y='66' font-size='48' text-anchor='middle' fill='white' font-family='Arial'%3EI%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#26332f;--muted:#687771;--paper:#f5f7f4;--card:#fff;--sage:#dce7df;--green:#526d60;--line:#e4eae5;--accent:#a9bdb0}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.65}
+    a{color:var(--green);text-decoration:none} a:hover{text-decoration:underline}
+    .hero{padding:54px 22px 42px;background:linear-gradient(135deg,#e6eee8,#f7f8f5 70%);border-bottom:1px solid var(--line)}
+    .wrap{max-width:1120px;margin:auto}
+    .eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.75rem;font-weight:700;color:var(--green)}
+    h1,h2,h3{line-height:1.2} h1{font:700 clamp(2.2rem,6vw,4rem) "Playfair Display",serif;margin:10px 0}
+    .subtitle{color:var(--muted);max-width:650px;margin:0}
+    .profile{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+    .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.88rem;color:#42534b}
+    nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .navinner{max-width:1120px;margin:auto;padding:10px 22px;display:flex;align-items:center;gap:14px;justify-content:space-between}
+    .navlinks{display:flex;gap:16px;flex-wrap:wrap;font-size:.88rem;font-weight:600}
+    .navlinks a{color:var(--muted)} .navlinks a:hover{color:var(--green)}
+    .search{width:min(230px,42vw);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;background:#fbfcfb}
+    main{max-width:1120px;margin:34px auto;padding:0 22px 60px}
+    .intro{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:20px}
+    .intro h2{font:700 1.8rem "Playfair Display",serif;margin:0}
+    .count{color:var(--muted);font-size:.9rem}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 5px 18px rgba(37,55,45,.035);transition:transform .2s,box-shadow .2s}
+    .card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(37,55,45,.08)}
+    .cardtop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+    .range{font-size:.78rem;font-weight:700;letter-spacing:.05em;color:var(--green);background:#edf3ee;padding:6px 10px;border-radius:8px}
+    .co{font-size:.78rem;color:var(--muted);border:1px solid var(--line);padding:5px 9px;border-radius:8px}
+    h3{font-size:1.18rem;margin:0 0 10px}
+    .card p{color:var(--muted);font-size:.92rem;margin:0 0 12px}
+    ul{padding-left:19px;margin:10px 0;color:#4e5d56;font-size:.91rem}
+    li{margin:5px 0}
+    details{border-top:1px solid var(--line);margin-top:15px;padding-top:12px}
+    summary{cursor:pointer;font-weight:700;color:var(--green);font-size:.9rem}
+    .links{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+    .links a{font-size:.82rem;background:#f2f5f2;border:1px solid var(--line);padding:6px 10px;border-radius:8px}
+    .demo{margin-top:14px;padding:13px;background:#f7f9f7;border:1px dashed #cbd8ce;border-radius:12px;font-size:.85rem}
+    .demo button{border:0;background:var(--green);color:white;padding:8px 12px;border-radius:8px;cursor:pointer;font:inherit}
+    .demo button:hover{background:#3f584b}
+    .demo input,.demo select,.demo textarea{max-width:100%;padding:7px;border:1px solid #cbd5ce;border-radius:7px;font:inherit;margin:3px}
+    .mini-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+    .mini-nav a{padding:5px 8px;background:#e7eee8;border-radius:6px}
+    .sample-box{padding:12px;border:3px solid #9db3a4;margin:10px 0;background:#edf3ee}
+    .sample-box span{font-size:.8rem;color:var(--muted)}
+    .fade{animation:fadein 2.5s ease-in-out infinite alternate}
+    @keyframes fadein{from{opacity:.35;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+    footer{text-align:center;padding:28px 20px;background:#e8eee9;color:#617068;font-size:.88rem}
+    .empty{display:none;text-align:center;padding:30px;color:var(--muted);grid-column:1/-1}
+    @media(max-width:760px){.grid{grid-template-columns:1fr}.intro{align-items:start;flex-direction:column}.navinner{align-items:flex-start;flex-direction:column}.search{width:100%}}
+  </style>
+</head>
+<body>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow">26CSE0106 · Introduction to Web Technologies</div>
+    <h1>IWT Lab Plan</h1>
+    <p class="subtitle">A practical collection of web technology activities covering HTML, CSS, responsive design, interactivity and deployment.</p>
+    <div class="profile">
+      <span class="pill"><strong>Name:</strong> Mannat</span>
+      <span class="pill"><strong>Section:</strong> 1B</span>
+      <span class="pill"><strong>Branch:</strong> CSE AIFT</span>
+    </div>
+  </div>
+</header>
+<nav aria-label="Main navigation">
+  <div class="navinner">
+    <div class="navlinks"><a href="#top">Home</a><a href="#plans">Lab cards</a><a href="#footer">About</a></div>
+    <input class="search" id="search" type="search" placeholder="Search lab activities..." aria-label="Search lab activities">
+  </div>
+</nav>
+<main id="plans">
+  <div class="intro">
+    <div><div class="eyebrow">Course work · Weeks 1–30</div><h2>Practical Activities</h2></div>
+    <div class="count" id="count">Showing 7 activities</div>
+  </div>
+  <section class="grid" id="cardGrid">
+    <article class="card" data-search="client server architecture http requests responses browser developer tools network tab">
+      <div class="cardtop"><span class="range">01 · Weeks 1–2</span><span class="co">CO1</span></div>
+      <h3>Client–Server Architecture & HTTP Inspection</h3>
+      <p>Understand how a browser (client) communicates with a web server and observe HTTP requests and responses using browser Developer Tools.</p>
+      <ul><li>Explore the client, server, request and response cycle.</li><li>Open Developer Tools → Network, reload a page and inspect request method, status code, headers and response.</li><li>Compare common methods such as GET and POST, and status codes such as 200 and 404.</li></ul>
+      <details><summary>Reference resources</summary><div class="links"><a href="https://onlinecourses.nptel.ac.in/noc22_ee61/preview" target="_blank" rel="noopener">NPTEL course 1</a><a href="https://onlinecourses.nptel.ac.in/noc25_cs15/preview" target="_blank" rel="noopener">NPTEL course 2</a></div></details>
+      <div class="demo"><strong>Request–response idea:</strong> Browser asks for a page → server processes request → server sends a response → browser renders it.</div>
+    </article>
+
+    <article class="card" data-search="html blog header main footer ordered unordered list image internal external hyperlink semantic">
+      <div class="cardtop"><span class="range">02 · Weeks 3–6</span><span class="co">CO2</span></div>
+      <h3>Build a Semantic Blog Webpage</h3>
+      <p>Create a basic blog page with readable content and semantic HTML structure.</p>
+      <ul><li>Use <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code> and <code>&lt;footer&gt;</code>.</li><li>Add headings, paragraphs, ordered and unordered lists, and an image with descriptive alt text.</li><li>Add an internal link to a section on the same website and an external link to another website.</li></ul>
+      <details><summary>Reference resources</summary><div class="links"><a href="https://youtu.be/DwWtu7VLTwg" target="_blank" rel="noopener">Video tutorial 1</a><a href="https://www.youtube.com/watch?v=Nmaf4ir3QkM" target="_blank" rel="noopener">Video tutorial 2</a></div></details>
+      <div class="demo"><strong>Blog structure:</strong> Header → Main (article, image and lists) → Footer. <a href="#contact-demo">Jump to a form example</a>.</div>
+    </article>
+
+    <article class="card" data-search="html contact form input text radio checkbox dropdown select textarea product table borders spacing alignment favicon meta seo">
+      <div class="cardtop"><span class="range">03 · Weeks 7–10</span><span class="co">CO2</span></div>
+      <h3>Contact Form, Product Table & SEO</h3>
+      <p>Practise common HTML form controls and organise product information in a table.</p>
+      <ul><li>Create text inputs, radio buttons, checkboxes, a dropdown and a textarea.</li><li>Build a product listing table using headings, rows, borders, spacing and alignment.</li><li>Add a favicon and useful meta tags such as description, viewport and author.</li></ul>
+      <details><summary>Reference resources</summary><div class="links"><a href="https://www.youtube.com/watch?v=fNcJuPIZ2WE" target="_blank" rel="noopener">Forms tutorial</a><a href="https://www.youtube.com/watch?v=iDA0kF5lrVk" target="_blank" rel="noopener">HTML tables</a><a href="https://www.youtube.com/watch?v=8iXHciqlAdA" target="_blank" rel="noopener">Meta tags</a></div></details>
+      <div class="demo" id="contact-demo"><strong>Mini form preview</strong><form onsubmit="event.preventDefault();document.getElementById('formMsg').textContent='Demo submitted successfully!';"><input required placeholder="Your name" aria-label="Your name"><select aria-label="Topic"><option>Choose a topic</option><option>HTML</option><option>CSS</option></select><br><label><input type="checkbox"> I agree</label> <button type="submit">Submit demo</button><span id="formMsg" aria-live="polite"></span></form></div>
+    </article>
+
+    <article class="card" data-search="css internal external inline style class id element selector specificity precedence">
+      <div class="cardtop"><span class="range">04 · Weeks 11–12</span><span class="co">CO3</span></div>
+      <h3>CSS Types, Selectors & Specificity</h3>
+      <p>Apply CSS in different ways and understand which rule takes precedence when multiple rules target the same element.</p>
+      <ul><li>Demonstrate inline, internal and external CSS.</li><li>Use element, class and ID selectors to style different page components.</li><li>Compare specificity and the cascade; observe how competing declarations are resolved.</li></ul>
+      <details><summary>Reference resources</summary><div class="links"><a href="https://nptel.ac.in/courses/106106222" target="_blank" rel="noopener">NPTEL Web Technology</a><a href="https://www.youtube.com/watch?v=h_RftxdJTzs" target="_blank" rel="noopener">CSS tutorial</a></div></details>
+      <div class="demo"><span style="color:#526d60;font-weight:700">Inline style example</span> · <span class="eyebrow">Class selector example</span> · <strong id="specificity-demo">ID selector example</strong></div>
+    </article>
+
+    <article class="card" data-search="css text formatting background color border padding margin box model em rem percent px units">
+      <div class="cardtop"><span class="range">05 · Weeks 13–16</span><span class="co">CO3</span></div>
+      <h3>CSS Styling, Box Model & Units</h3>
+      <p>Style webpage elements and explore how spacing and measurement units affect layout.</p>
+      <ul><li>Apply text formatting, background colours, borders, padding and margins.</li><li>Illustrate content, padding, border and margin in the CSS box model.</li><li>Compare <code>px</code>, <code>em</code>, <code>rem</code> and <code>%</code> for sizing and spacing.</li></ul>
+      <details><summary>Reference resources</summary><div class="links"><a href="https://nptel.ac.in/courses/106106222" target="_blank" rel="noopener">NPTEL Web Technology</a><a href="https://www.youtube.com/watch?v=h_RftxdJTzs" target="_blank" rel="noopener">CSS tutorial</a></div></details>
+      <div class="demo"><strong>Box model sample</strong><div class="sample-box">Content area <span>— padding inside, border around, margin outside</span></div><span>Try resizing the browser to observe responsive sizing.</span></div>
+    </article>
+
+    <article class="card" data-search="responsive navigation bar flexbox justify-content align-items media queries min-width max-width viewport mobile desktop">
+      <div class="cardtop"><span class="range">06 · Weeks 17–20</span><span class="co">CO3</span></div>
+      <h3>Flexbox & Responsive Navigation</h3>
+      <p>Build a navigation layout that adapts to different screen sizes.</p>
+      <ul><li>Use Flexbox properties including <code>display:flex</code>, <code>justify-content</code> and <code>align-items</code>.</li><li>Write media queries for mobile and desktop breakpoints.</li><li>Use <code>min-width</code>, <code>max-width</code> and the viewport meta tag to support responsive layouts.</li></ul>
+      <details><summary>Reference resources</summary><div class="links"><a href="https://nptel.ac.in/courses/106106222" target="_blank" rel="noopener">NPTEL Web Technology</a><a href="https://www.youtube.com/watch?v=h_RftxdJTzs" target="_blank" rel="noopener">CSS tutorial</a><a href="https://archive.nptel.ac.in/courses/106/106/106106156/" target="_blank" rel="noopener">NPTEL archive</a></div></details>
+      <div class="demo mini-nav"><strong>Responsive nav</strong><a href="#top">Home</a><a href="#plans">Activities</a><a href="#footer">Contact</a></div>
+    </article>
+
+    <article class="card" data-search="css hover active pseudo classes before after animation transition transform fade image button">
+      <div class="cardtop"><span class="range">07 · Weeks 21–26</span><span class="co">CO4</span></div>
+      <h3>Pseudo-classes, Pseudo-elements & Animation</h3>
+      <p>Add interactive feedback and decorative content with CSS, without changing the HTML structure for every effect.</p>
+      <ul><li>Use <code>:hover</code> and <code>:active</code> on links and buttons.</li><li>Use <code>::before</code> and <code>::after</code> to insert decorative content.</li><li>Create a simple animation such as a fade effect or a hover transformation.</li></ul>
+      <details><summary>Reference resources</summary><div class="links"><a href="https://archive.nptel.ac.in/courses/106/106/106106156/" target="_blank" rel="noopener">NPTEL archive</a><a href="https://nptel.ac.in/courses/106106222" target="_blank" rel="noopener">NPTEL Web Technology</a></div></details>
+      <div class="demo"><span class="fade">✦ This text gently fades in and out.</span> &nbsp; <button type="button" onclick="this.textContent=this.textContent==='Clicked!'?'Try hover / click':'Clicked!'">Hover or click me</button></div>
+    </article>
+
+    <article class="card" data-search="bootstrap grid system utility classes static website github pages deploy">
+      <div class="cardtop"><span class="range">08 · Weeks 27–30</span><span class="co">CO4</span></div>
+      <h3>Bootstrap Grid & GitHub Pages Deployment</h3>
+      <p>Use Bootstrap's responsive grid and utility classes, then publish a static website using GitHub Pages.</p>
+      <ul><li>Structure a page with Bootstrap containers, rows and columns.</li><li>Apply utility classes for spacing, text, colours and display.</li><li>Upload the project to a GitHub repository and enable GitHub Pages from repository settings.</li></ul>
+      <details><summary>Quick deployment checklist</summary><ul><li>Name the main page <code>index.html</code>.</li><li>Commit and push all required files to the repository.</li><li>Open Settings → Pages, choose the deployment branch and folder, then save.</li><li>Visit the published URL after GitHub Pages finishes building.</li></ul></details>
+      <div class="demo">
+        <div class="container" style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;text-align:center">
+          <div style="background:#dce7df;padding:10px;border-radius:7px">Column 1</div><div style="background:#e9eee9;padding:10px;border-radius:7px">Column 2</div><div style="background:#dce7df;padding:10px;border-radius:7px">Column 3</div>
+        </div>
+        <small>Grid concept preview. Add Bootstrap to a separate exercise with its official CDN when required.</small>
+      </div>
+    </article>
+    <div class="empty" id="empty">No matching activities found. Try another keyword.</div>
+  </section>
+</main>
+<footer id="footer">Created by <strong>Mannat</strong> · Section 1B · CSE AIFT<br>Introduction to Web Technologies — IWT Lab Plan</footer>
+<script>
+  const search = document.getElementById('search');
+  const cards = [...document.querySelectorAll('.card')];
+  const count = document.getElementById('count');
+  const empty = document.getElementById('empty');
+  search.addEventListener('input', () => {
+    const term = search.value.trim().toLowerCase();
+    let visible = 0;
+    cards.forEach(card => {
+      const match = (card.innerText + ' ' + card.dataset.search).toLowerCase().includes(term);
+      card.hidden = !match;
+      if (match) visible++;
+    });
+    count.textContent = `Showing ${visible} of ${cards.length} activities`;
+    empty.style.display = visible ? 'none' : 'block';
+  });
+</script>
+</body>
+</html>

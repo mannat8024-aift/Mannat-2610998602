@@ -1,28 +1,19 @@
-Web Technologies Practical File
+# IWT Lab Plan
 
-Student: Mannat
+A single-page, responsive IWT lab plan website.
 
-Course: B.Tech CSE – AI & Future Technologies
+## Files
+- `index.html` — complete website (HTML, CSS and JavaScript in one file).
 
-Subject: Introduction to Web Technologies
+## Run locally
+Open `index.html` in a browser.
 
-This repository showcases my practical work and learning in Web Technologies, covering various concepts and their implementation through hands-on exercises.
+## Publish with GitHub Pages
+1. Create a GitHub repository.
+2. Upload `index.html` to the repository root.
+3. Open **Settings → Pages**.
+4. Under **Build and deployment**, select **Deploy from a branch**.
+5. Select your main branch and `/ (root)`, then save.
+6. Open the published Pages URL after deployment completes.
 
-
-Overview:
-
-The practical work focuses on understanding the fundamentals of web development and applying theoretical knowledge to practical tasks.
-
-Learning Outcomes:
-
-Understanding the basics of HTML and CSS.
-
-Exploring responsive web design and Bootstrap.
-
-Developing and designing web pages.
-
-Gaining hands-on experience with web technologies.
-
-Purpose:
-
-This repository serves as a record of my practical learning and academic work in Web Technologies.
+The page uses Google Fonts when an internet connection is available; the layout and functionality still work without them.
